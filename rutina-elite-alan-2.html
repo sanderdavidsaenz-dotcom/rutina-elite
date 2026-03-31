@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROGRAMA ÉLITE — ALAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #050505;
+    --white: #f0ece4;
+    --red: #e8361a;
+    --red2: #ff5c3a;
+    --gold: #c9a84c;
+    --gray: #1a1a1a;
+    --gray2: #2a2a2a;
+    --gray3: #3d3d3d;
+    --text-muted: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding: 60px 40px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(232,54,26,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: 'ÉLITE';
+    position: absolute;
+    right: -20px; top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 220px;
+    color: rgba(255,255,255,0.02);
+    letter-spacing: 20px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--red);
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 12vw, 160px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+  }
+  .hero h1 span { color: var(--red); }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .stat-lbl {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .hero-desc {
+    max-width: 560px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #b0aca4;
+    font-weight: 300;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,5,5,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav-btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    padding: 18px 20px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { color: var(--white); }
+  .nav-btn.active { color: var(--red); border-bottom-color: var(--red); }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 60px 40px; max-width: 1100px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+  .section-title span { color: var(--red); }
+  .section-subtitle {
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--gray);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 2px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--red);
+  }
+  .card.gold::before { background: var(--gold); }
+  .card.blue::before { background: #4a9eff; }
+  .card.green::before { background: #4aff9e; }
+
+  .card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-title .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 3px 8px;
+    background: rgba(232,54,26,0.15);
+    color: var(--red);
+    border-radius: 2px;
+  }
+  .card-title .tag.gold { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .card-title .tag.blue { background: rgba(74,158,255,0.15); color: #4a9eff; }
+
+  .card p { color: #b0aca4; font-size: 14px; line-height: 1.8; margin-bottom: 8px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card strong { color: var(--white); }
+
+  /* ── WEEKLY GRID ── */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+  .day-card {
+    background: var(--gray);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 2px;
+    padding: 16px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .day-card:hover, .day-card.open { border-color: var(--red); background: var(--gray2); }
+  .day-card.rest { opacity: 0.5; cursor: default; }
+  .day-card.rest:hover { border-color: rgba(255,255,255,0.06); background: var(--gray); }
+  .day-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .day-type {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-family: 'Space Mono', monospace;
+  }
+  .day-dots {
+    display: flex;
+    gap: 4px;
+    margin-top: 10px;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+  }
+  .dot.r { background: var(--red); }
+  .dot.g { background: var(--gold); }
+  .dot.b { background: #4a9eff; }
+  .dot.gr { background: #4aff9e; }
+  .dot.e { background: var(--gray3); }
+
+  /* ── DAY DETAIL ── */
+  .day-detail {
+    display: none;
+    background: var(--gray2);
+    border: 1px solid rgba(232,54,26,0.3);
+    border-radius: 2px;
+    padding: 32px;
+    margin-bottom: 32px;
+    animation: slideDown 0.3s ease;
+  }
+  .day-detail.open { display: block; }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .session {
+    margin-bottom: 28px;
+  }
+  .session-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .session-time {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--red);
+    letter-spacing: 1px;
+  }
+  .session-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+  }
+  .session-dur {
+    margin-left: auto;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+  }
+
+  .exercise-list { list-style: none; }
+  .exercise-list li {
+    display: grid;
+    grid-template-columns: 24px 1fr auto;
+    align-items: start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 14px;
+  }
+  .exercise-list li:last-child { border-bottom: none; }
+  .ex-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    padding-top: 2px;
+  }
+  .ex-name { color: var(--white); font-weight: 500; line-height: 1.5; }
+  .ex-name small { display: block; color: var(--text-muted); font-weight: 300; font-size: 12px; }
+  .ex-sets {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  /* ── SCIENCE BLOCKS ── */
+  .science-block {
+    background: rgba(232,54,26,0.05);
+    border: 1px solid rgba(232,54,26,0.15);
+    border-radius: 2px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+  .science-block h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: var(--red2);
+  }
+  .science-block p { color: #b0aca4; font-size: 13px; line-height: 1.8; }
+
+  /* ── SUPP TABLE ── */
+  .supp-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+  .supp-table th {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .supp-table td {
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #b0aca4;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .supp-table td:first-child { color: var(--white); font-weight: 500; }
+  .supp-table tr:last-child td { border-bottom: none; }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .pill.pre { background: rgba(232,54,26,0.15); color: var(--red2); }
+  .pill.post { background: rgba(74,158,255,0.15); color: #4a9eff; }
+  .pill.am { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .pill.bed { background: rgba(74,255,158,0.15); color: #4aff9e; }
+
+  /* ── PHASE TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 12px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--red), var(--gold), #4a9eff);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 32px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -34px; top: 8px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid var(--black);
+  }
+  .tl-item:nth-child(2)::before { background: var(--gold); }
+  .tl-item:nth-child(3)::before { background: #4a9eff; }
+  .tl-phase {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .tl-weeks {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+  .tl-desc { color: #b0aca4; font-size: 14px; line-height: 1.7; }
+
+  /* ── PRINCIPLES GRID ── */
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .principle {
+    background: var(--gray);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 2px;
+    padding: 24px;
+  }
+  .principle-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .principle h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .principle p { color: #b0aca4; font-size: 13px; line-height: 1.7; }
+
+  /* ── MISC ── */
+  .divider {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    margin: 40px 0;
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(232,54,26,0.08), rgba(201,168,76,0.05));
+    border: 1px solid rgba(232,54,26,0.2);
+    border-radius: 2px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  .highlight-box h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .highlight-box p { color: #b0aca4; font-size: 14px; line-height: 1.8; }
+
+  @media (max-width: 700px) {
+    .hero { padding: 40px 20px; }
+    .nav { padding: 0 16px; }
+    .section { padding: 40px 20px; }
+    .week-grid { grid-template-columns: repeat(4, 1fr); }
+    .hero h1 { font-size: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Programa de entrenamiento élite · 2026</div>
+  <h1>ATLETA<br><span>HÍBRIDO</span></h1>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-val">1.78</span><span class="stat-lbl">Altura</span></div>
+    <div class="stat"><span class="stat-val">80KG</span><span class="stat-lbl">Peso base</span></div>
+    <div class="stat"><span class="stat-val">2X</span><span class="stat-lbl">Sesiones/día</span></div>
+    <div class="stat"><span class="stat-val">4-5H</span><span class="stat-lbl">Trabajo diario</span></div>
+    <div class="stat"><span class="stat-val">12SEM</span><span class="stat-lbl">Fase 1</span></div>
+  </div>
+  <p class="hero-desc">Velocidad de velocista. Potencia de futbolista élite. Resistencia de maratonista. Físico de atleta de portada. Un solo cuerpo. Un solo programa.</p>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="show('semana')">Semana tipo</button>
+  <button class="nav-btn" onclick="show('dias')">📋 Los 7 días</button>
+  <button class="nav-btn" onclick="show('fases')">Fases 36 sem</button>
+  <button class="nav-btn" onclick="show('ciencia')">Base científica</button>
+  <button class="nav-btn" onclick="show('suplementos')">Suplementos</button>
+  <button class="nav-btn" onclick="show('nutricion')">Nutrición</button>
+  <button class="nav-btn" onclick="show('reglas')">Reglas élite</button>
+</nav>
+
+<!-- SEMANA -->
+<div id="sec-semana" class="section active">
+  <p class="section-subtitle">Estructura semanal</p>
+  <h2 class="section-title">LA <span>SEMANA</span> TIPO</h2>
+
+  <div class="week-grid">
+    <div class="day-card" onclick="toggleDay('lun')">
+      <div class="day-name">LUN</div>
+      <div class="day-type">Potencia + Velocidad</div>
+      <div class="day-dots">
+        <div class="dot gr"></div><div class="dot r"></div>
+      </div>
+    </div>
+    <div class="day-card" onclick="toggleDay('mar')">
+      <div class="day-name">MAR</div>
+      <div class="day-type">Fuerza + Fútbol</div>
+      <div class="day-dots">
+        <div class="dot g"></div><div class="dot r"></div>
+      </div>
+    </div>
+    <div class="day-card" onclick="toggleDay('mie')">
+      <div class="day-name">MIÉ</div>
+      <div class="day-type">Resistencia + Boxeo</div>
+      <div class="day-dots">
+        <div class="dot b"></div><div class="dot r"></div>
+      </div>
+    </div>
+    <div class="day-card" onclick="toggleDay('jue')">
+      <div class="day-name">JUE</div>
+      <div class="day-type">Fuerza + Velocidad</div>
+      <div class="day-dots">
+        <div class="dot g"></div><div class="dot gr"></div>
+      </div>
+    </div>
+    <div class="day-card" onclick="toggleDay('vie')">
+      <div class="day-name">VIE</div>
+      <div class="day-type">Resistencia + Fútbol</div>
+      <div class="day-dots">
+        <div class="dot b"></div><div class="dot r"></div>
+      </div>
+    </div>
+    <div class="day-card" onclick="toggleDay('sab')">
+      <div class="day-name">SÁB</div>
+      <div class="day-type">Full integrado</div>
+      <div class="day-dots">
+        <div class="dot r"></div><div class="dot g"></div><div class="dot b"></div>
+      </div>
+    </div>
+    <div class="day-card" onclick="toggleDay('dom')">
+      <div class="day-name">DOM</div>
+      <div class="day-type">Recuperación activa</div>
+      <div class="day-dots">
+        <div class="dot e"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY DETAILS -->
+  <div id="detail-lun" class="day-detail">
+    <div class="session">
+      <div class="session-header">
+        <div class="session-time">1:00 PM</div>
+        <div class="session-name">VELOCIDAD & PLIOMETRÍA</div>
+        <div class="session-dur">75 min</div>
+      </div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Calentamiento dinámico<small>Movilidad de cadera, activación glúteo, drills de carrera</small></span><span class="ex-sets">15 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Sprints 30m<small>Salida desde bloques o posición atlética. Recuperación completa (2-3 min)</small></span><span class="ex-sets">8 × 30m</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Sprints 60m<small>Intensidad máxima. Mide tiempo. Meta Fase 1: sub 7.8s</small></span><span class="ex-sets">5 × 60m</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Saltos en caja (Box Jumps)<small>Aterrizaje suave, reset completo entre reps</small></span><span class="ex-sets">4 × 6 reps</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Saltos de longitud desde parado<small>Mide distancia. Meta Fase 1: 2.40m+</small></span><span class="ex-sets">5 reps</span></li>
+        <li><span class="ex-num">06</span><span class="ex-name">Vuelta a la calma + estiramiento<small>Especial énfasis en isquiotibiales y flexores de cadera</small></span><span class="ex-sets">10 min</span></li>
+      </ul>
+    </div>
+    <div class="session">
+      <div class="session-header">
+        <div class="session-time">6:00 PM</div>
+        <div class="session-name">TREN INFERIOR — POTENCIA</div>
+        <div class="session-dur">75 min</div>
+      </div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Sentadilla búlgara<small>Pie trasero elevado. Activa glúteo y cuádriceps unilateralmente</small></span><span class="ex-sets">4 × 8 c/u</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Sentadilla con barra (alta)<small>Profundidad completa. RIR 2 (2 repeticiones en reserva)</small></span><span class="ex-sets">5 × 5</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Romanian Deadlift (RDL)<small>Enfocado en isquiotibiales y glúteo. Control excéntrico 3 seg</small></span><span class="ex-sets">4 × 8</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Hip Thrust con barra<small>Contracción máxima en extensión. Glúteo motor del sprint</small></span><span class="ex-sets">4 × 10</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Elevación de gemelos (Calf Raises)<small>Unilateral en step. Rango completo</small></span><span class="ex-sets">4 × 15</span></li>
+        <li><span class="ex-num">06</span><span class="ex-name">Plancha + rotación lateral<small>Core antirotacional. Estabilidad para cambios de dirección</small></span><span class="ex-sets">3 × 45s</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="detail-mar" class="day-detail">
+    <div class="session">
+      <div class="session-header">
+        <div class="session-time">1:00 PM</div>
+        <div class="session-name">TÉCNICA FUTBOL + RESISTENCIA</div>
+        <div class="session-dur">80 min</div>
+      </div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Trote aeróbico + técnica de carrera<small>Rodilla alta, skipping, talones. Frecuencia cardíaca: 65-75% FC máx</small></span><span class="ex-sets">15 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Rondos 1v1 / control con pie izquierdo<small>Dominancia zurda. 500 toques cronometrados</small></span><span class="ex-sets">20 min</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Arranques explosivos con cambio de dirección<small>Conos en 5, 10, 15m. Máxima aceleración. Simula pressing</small></span><span class="ex-sets">10 × 15m</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Centros al área con zurda desde banda izquierda<small>Calidad > velocidad. 40 centros técnicos</small></span><span class="ex-sets">40 reps</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Carrera continua a ritmo moderado<small>Zona 2 aeróbica. FC 65-70%. Construcción de base</small></span><span class="ex-sets">20 min</span></li>
+      </ul>
+    </div>
+    <div class="session">
+      <div class="session-header">
+        <div class="session-time">6:00 PM</div>
+        <div class="session-name">TREN SUPERIOR — FUERZA ESTÉTICA</div>
+        <div class="session-dur">80 min</div>
+      </div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Press de banca con barra<small>Pecho grande. Arco natural, escápulas retraídas</small></span><span class="ex-sets">5 × 5</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Press militar con mancuernas<small>Hombros 3D. Neutro a pronación. Hombros grandes = presencia</small></span><span class="ex-sets">4 × 10</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Dominadas (Pull-ups) con agarre ancho<small>Espalda en V. Si no llega a 8 reps, usar banda elástica</small></span><span class="ex-sets">4 × 8</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Remo con barra (Pendlay Row)<small>Espalda gruesa. Tirón explosivo, bajada controlada</small></span><span class="ex-sets">4 × 8</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Elevaciones laterales con mancuernas<small>Hombro medio. 3 series drop set. Clave del look ancho</small></span><span class="ex-sets">3 × 12+8+6</span></li>
+        <li><span class="ex-num">06</span><span class="ex-name">Face pulls con cable<small>Manguito rotador. Salud del hombro para un atleta de alto rendimiento</small></span><span class="ex-sets">3 × 15</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="detail-mie" class="day-detail">
+    <div class="session">
+      <div class="session-header">
+        <div class="session-time">1:00 PM</div>
+        <div class="session-name">RESISTENCIA AERÓBICA — TEMPO RUNS</div>
+        <div class="session-dur">70 min</div>
+      </div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Calentamiento y movilidad<small>Trabajo de caderas, tobillos, activación de core</small></span><span class="ex-sets">10 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Tempo Runs 200m<small>Al 75-80% de tu sprint máximo. Recuperación caminando 200m</small></span><span class="ex-sets">10 × 200m</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Carrera continua Zona 2<small>FC 130-145 ppm. Conversación posible. Motor aeróbico de base</small></span><span class="ex-sets">25 min</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Vuelta a la calma + foam roller<small>Cuádriceps, TFL, pantorrillas</small></span><span class="ex-sets">10 min</span></li>
+      </ul>
+    </div>
+    <div class="session">
+      <div class="session-header">
+        <div class="session-time">6:00 PM</div>
+        <div class="session-name">BOXEO TÉCNICO + ACONDICIONAMIENTO</div>
+        <div class="session-dur">75 min</div>
+      </div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Saltar la cuerda<small>Ritmo doble. Activa sistema nervioso y coordinación. Clásico boxístico</small></span><span class="ex-sets">3 × 3 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Shadow boxing con técnica<small>Jab-cross-gancho-uppercut. Footwork lateral. Video de referencia: lomachenko</small></span><span class="ex-sets">4 × 3 min</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Saco de golpeo — combinaciones<small>1-2, 1-2-3, 1-2-gancho izquierdo. Máxima potencia en cada golpe</small></span><span class="ex-sets">5 × 3 min</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Abdominales de boxeador<small>Crunch con giro + leg raises + mountain climbers</small></span><span class="ex-sets">3 rondas</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Burpees de velocidad<small>Explosivos. Mide cuántos en 30 seg. Meta Fase 1: 15+</small></span><span class="ex-sets">5 × 30s</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="detail-jue" class="day-detail">
+    <div class="session">
+      <div class="session-header">
+        <div class="session-time">1:00 PM</div>
+        <div class="session-name">VELOCIDAD — SERIES LARGAS</div>
+        <div class="session-dur">65 min</div>
+      </div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Drills de aceleración<small>A-skip, B-skip, scissor kicks. Base técnica del velocista</small></span><span class="ex-sets">20 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Sprints 100m<small>Esfuerzo 90%. Recuperación completa 5 min. Mide tiempo</small></span><span class="ex-sets">6 × 100m</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Saltos reactivos (Depth Jumps)<small>Caída de caja + rebote inmediato. Tiempo de contacto mínimo</small></span><span class="ex-sets">4 × 5</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Estiramiento específico de velocista<small>Psoas, isquios, flexores de cadera. Zona más lesionable</small></span><span class="ex-sets">15 min</span></li>
+      </ul>
+    </div>
+    <div class="session">
+      <div class="session-header">
+        <div class="session-time">6:00 PM</div>
+        <div class="session-name">TREN SUPERIOR — FUERZA + VOLUMEN</div>
+        <div class="session-dur">80 min</div>
+      </div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Press inclinado con mancuernas<small>Énfasis en pecho superior. Porción clavicular. Look 3D</small></span><span class="ex-sets">4 × 10</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Jalón al pecho (Lat Pulldown) agarre ancho<small>Codo al bolsillo. Espalda en V. No balancear</small></span><span class="ex-sets">4 × 10</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Arnold Press<small>Rango completo de rotación. Hombros completos</small></span><span class="ex-sets">4 × 10</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Aperturas con mancuernas (Pec Deck)<small>Control excéntrico. No bloquear codos</small></span><span class="ex-sets">3 × 12</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Curl bíceps con barra Z + Tríceps en polea<small>Superset. Brazos funcionales, no solo estéticos</small></span><span class="ex-sets">3 × 12 c/u</span></li>
+        <li><span class="ex-num">06</span><span class="ex-name">Plancha lateral + rotación<small>Oblicuos. Cintura pequeña = definición de core</small></span><span class="ex-sets">3 × 30s c/u</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="detail-vie" class="day-detail">
+    <div class="session">
+      <div class="session-header">
+        <div class="session-time">1:00 PM</div>
+        <div class="session-name">RESISTENCIA AERÓBICA — LONG RUN</div>
+        <div class="session-dur">60 min</div>
+      </div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Carrera larga Zona 2<small>FC 130-145 ppm. Ritmo conversacional. Base del maratonista</small></span><span class="ex-sets">45-50 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Últimos 5 min — kick final<small>Acelerar progresivamente. Entrena el finish del maratón</small></span><span class="ex-sets">5 min</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Vuelta a la calma + estiramiento<small>Gemelos, cuádriceps, IT band</small></span><span class="ex-sets">10 min</span></li>
+      </ul>
+    </div>
+    <div class="session">
+      <div class="session-header">
+        <div class="session-time">6:00 PM</div>
+        <div class="session-name">TÉCNICA FÚTBOL — EXTREMO IZQUIERDO</div>
+        <div class="session-dur">90 min</div>
+      </div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Conducción a velocidad con zurda<small>Serpentinas de conos. Velocidad máxima con control</small></span><span class="ex-sets">20 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">1vs1 simulado (cone defender)<small>Arranca, finta, remate o centro. Situaciones reales</small></span><span class="ex-sets">20 min</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Sprints con balón en banda izquierda<small>20m de conducción explosiva. Simula desborde</small></span><span class="ex-sets">10 × 20m</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Remate al arco con zurda<small>Media distancia, ángulo cerrado, voleas. 60 remates</small></span><span class="ex-sets">60 reps</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Trabajo táctico: posicionamiento de extremo<small>Línea de banda, cuándo cortar al centro, cuándo centrar</small></span><span class="ex-sets">15 min</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="detail-sab" class="day-detail">
+    <div class="session">
+      <div class="session-header">
+        <div class="session-time">10:00 AM</div>
+        <div class="session-name">VELOCIDAD + FÚTBOL INTEGRADO</div>
+        <div class="session-dur">90 min</div>
+      </div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Calentamiento completo multiarticular<small>20 min movilidad total + activación neuromuscular. Hoy todo cuenta</small></span><span class="ex-sets">20 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Test de velocidad 100m<small>Máximo esfuerzo. Registra tiempo. Benchmark mensual. Aquí ves si la semana funcionó</small></span><span class="ex-sets">3 intentos</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Sprints con balón — banda izquierda<small>30m de conducción a velocidad máxima. Simula contraataque real</small></span><span class="ex-sets">8 × 30m</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Partido o sesión de fútbol libre<small>Aplica todo lo entrenado. Si hay gente, mejor. Aquí es donde te ven</small></span><span class="ex-sets">45-60 min</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Vuelta a la calma + movilidad de cadera<small>Indispensable. Sesión de tarde pesada viene en 6 horas</small></span><span class="ex-sets">15 min</span></li>
+      </ul>
+    </div>
+    <div class="session">
+      <div class="session-header">
+        <div class="session-time">4:00 PM</div>
+        <div class="session-name">BOXEO INTENSO + FUERZA TOTAL</div>
+        <div class="session-dur">90 min</div>
+      </div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Cuerda de saltar — calentamiento<small>3 rounds de 3 min. Ritmo doble. Activa sistema nervioso para las combinaciones</small></span><span class="ex-sets">3 × 3 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Sparring técnico o shadow boxing de alta intensidad<small>6 rounds. Toda tu semana de boxeo se demuestra aquí. Footwork, combinaciones, defensa</small></span><span class="ex-sets">6 × 3 min</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Saco de golpeo — rounds de potencia<small>Máxima potencia en cada combinación. 1-2-3-gancho. Registra feeling de pegada</small></span><span class="ex-sets">4 × 3 min</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Peso muerto (Deadlift) convencional<small>El rey de la fuerza total. Toda la cadena posterior. RIR 2</small></span><span class="ex-sets">5 × 3</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Dominadas lastradas o máximo de reps<small>Si puedes hacer más de 10, añade peso. Espalda el diferenciador visual</small></span><span class="ex-sets">4 × máx</span></li>
+        <li><span class="ex-num">06</span><span class="ex-name">Core finisher: Rueda abdominal + Plancha<small>Ab wheel 3×10 + plancha 3×60s. Cintura atlética, no de gimnasio</small></span><span class="ex-sets">3 rondas</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="detail-dom" class="day-detail">
+    <div class="session">
+      <div class="session-header">
+        <div class="session-time">MAÑANA</div>
+        <div class="session-name">RECUPERACIÓN ACTIVA PARTE 1</div>
+        <div class="session-dur">45 min</div>
+      </div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Caminata tranquila al aire libre<small>FC máx 100 ppm. Activa circulación sin dañar. Luz solar = vitamina D natural</small></span><span class="ex-sets">30-40 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Movilidad de cadera y rodillas<small>Hip circles, knee hugs, pigeon stretch. Zonas más cargadas de la semana</small></span><span class="ex-sets">10 min</span></li>
+      </ul>
+    </div>
+    <div class="session">
+      <div class="session-header">
+        <div class="session-time">TARDE/NOCHE</div>
+        <div class="session-name">RECUPERACIÓN ACTIVA PARTE 2</div>
+        <div class="session-dur">30 min</div>
+      </div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Foam roller completo<small>Cuádriceps, TFL, espalda alta, pantorrillas. 60 seg por zona</small></span><span class="ex-sets">15 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Estiramiento estático profundo<small>Isquiotibiales, flexores de cadera, pecho, hombros. Hold 45-60 seg</small></span><span class="ex-sets">10 min</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Baño de contraste (opcional pero recomendado)<small>2 min caliente → 30 seg frío, 4 ciclos. Reduce DOMS y acelera recuperación</small></span><span class="ex-sets">10 min</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Revisión semanal en el cuaderno<small>¿Qué mejoró? ¿Qué falló? ¿Cómo fue el sueño? Prepara la semana siguiente</small></span><span class="ex-sets">15 min</span></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- LOS 7 DÍAS — VISTA LINEAL -->
+<div id="sec-dias" class="section">
+  <p class="section-subtitle">Todos los días, todo el detalle</p>
+  <h2 class="section-title">LOS <span>7 DÍAS</span></h2>
+
+  <!-- DÍA 1 -->
+  <div style="margin-bottom:48px">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--red)">
+      <div style="font-family:'Bebas Neue';font-size:56px;color:var(--red);line-height:1">1</div>
+      <div><div style="font-family:'Bebas Neue';font-size:32px;letter-spacing:2px">LUNES</div><div style="font-family:'Space Mono';font-size:10px;letter-spacing:3px;color:var(--text-muted)">VELOCIDAD + TREN INFERIOR</div></div>
+    </div>
+    <div class="session">
+      <div class="session-header"><div class="session-time">1:00 PM</div><div class="session-name">VELOCIDAD & PLIOMETRÍA</div><div class="session-dur">75 min</div></div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Calentamiento dinámico<small>Movilidad de cadera, activación glúteo, drills de carrera A-skip, B-skip</small></span><span class="ex-sets">15 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Sprints 30m<small>Salida desde posición atlética. Recuperación completa 2-3 min entre cada uno</small></span><span class="ex-sets">8 × 30m</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Sprints 60m<small>Intensidad máxima. Mide tiempo con cronómetro. Meta Fase 1: sub 7.8s</small></span><span class="ex-sets">5 × 60m</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Box Jumps (saltos en caja)<small>Caja 50-60cm. Aterrizaje suave, reset completo. No rebotar</small></span><span class="ex-sets">4 × 6</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Saltos de longitud desde parado<small>Mide distancia con cinta. Meta Fase 1: 2.40m+</small></span><span class="ex-sets">5 reps</span></li>
+        <li><span class="ex-num">06</span><span class="ex-name">Vuelta a la calma + estiramiento<small>Énfasis isquiotibiales y flexores de cadera. Zona de lesión más común</small></span><span class="ex-sets">10 min</span></li>
+      </ul>
+    </div>
+    <div class="session">
+      <div class="session-header"><div class="session-time">6:00 PM</div><div class="session-name">TREN INFERIOR — POTENCIA</div><div class="session-dur">75 min</div></div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Sentadilla búlgara<small>Pie trasero elevado en banco. Activa glúteo y cuádriceps unilateral</small></span><span class="ex-sets">4 × 8 c/u</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Sentadilla con barra alta<small>Profundidad completa. RIR 2. Motor principal del sprint</small></span><span class="ex-sets">5 × 5</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Romanian Deadlift (RDL)<small>Control excéntrico 3 seg. Isquiotibiales y glúteo. No doblar rodillas</small></span><span class="ex-sets">4 × 8</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Hip Thrust con barra<small>Contracción máxima en extensión. El glúteo es el motor del sprint</small></span><span class="ex-sets">4 × 10</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Calf Raises unilateral en step<small>Rango completo. Gemelos = frenos y aceleradores del sprint</small></span><span class="ex-sets">4 × 15</span></li>
+        <li><span class="ex-num">06</span><span class="ex-name">Plancha + rotación lateral<small>Core antirotacional. Estabilidad para cambios de dirección a alta velocidad</small></span><span class="ex-sets">3 × 45s</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 2 -->
+  <div style="margin-bottom:48px">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--gold)">
+      <div style="font-family:'Bebas Neue';font-size:56px;color:var(--gold);line-height:1">2</div>
+      <div><div style="font-family:'Bebas Neue';font-size:32px;letter-spacing:2px">MARTES</div><div style="font-family:'Space Mono';font-size:10px;letter-spacing:3px;color:var(--text-muted)">FÚTBOL TÉCNICO + TREN SUPERIOR</div></div>
+    </div>
+    <div class="session">
+      <div class="session-header"><div class="session-time">1:00 PM</div><div class="session-name">TÉCNICA FÚTBOL + RESISTENCIA</div><div class="session-dur">80 min</div></div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Trote aeróbico + técnica de carrera<small>Rodilla alta, skipping, talones. FC 65-75% máx. Calenta y construye base</small></span><span class="ex-sets">15 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Control con pie zurdo — 500 toques<small>Dominancia zurda. Cronometra cuánto tardas. Meta: bajar cada semana</small></span><span class="ex-sets">500 toques</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Arranques explosivos con cambio de dirección<small>Conos en 5, 10, 15m. Máxima aceleración. Simula pressing de extremo</small></span><span class="ex-sets">10 × 15m</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Centros al área con zurda desde banda<small>Calidad > velocidad. 40 centros técnicos. Punto de centro: raso y al segundo palo</small></span><span class="ex-sets">40 reps</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Carrera continua Zona 2<small>FC 65-70%. Conversación posible. 20 min de base aeróbica pura</small></span><span class="ex-sets">20 min</span></li>
+      </ul>
+    </div>
+    <div class="session">
+      <div class="session-header"><div class="session-time">6:00 PM</div><div class="session-name">TREN SUPERIOR — FUERZA ESTÉTICA</div><div class="session-dur">80 min</div></div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Press de banca con barra<small>Pecho grande. Arco natural, escápulas retraídas. Baja controlado, sube explosivo</small></span><span class="ex-sets">5 × 5</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Press militar con mancuernas<small>Neutro a pronación. Hombros 3D. Los hombros grandes dan presencia</small></span><span class="ex-sets">4 × 10</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Dominadas agarre ancho (Pull-ups)<small>Espalda en V. Si menos de 8 reps, usar banda. Si más de 12, añadir peso</small></span><span class="ex-sets">4 × 8</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Remo con barra (Pendlay Row)<small>Espalda gruesa. Tirón explosivo desde el suelo, bajada controlada</small></span><span class="ex-sets">4 × 8</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Elevaciones laterales — triple drop set<small>Serie 1: 12 reps / bajar peso: 8 reps / bajar peso: 6 reps. Sin descanso entre drops</small></span><span class="ex-sets">3 × (12+8+6)</span></li>
+        <li><span class="ex-num">06</span><span class="ex-name">Face pulls con cable<small>Manguito rotador. Salud del hombro. Obligatorio para atleta de alto volumen</small></span><span class="ex-sets">3 × 15</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 3 -->
+  <div style="margin-bottom:48px">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid #4a9eff">
+      <div style="font-family:'Bebas Neue';font-size:56px;color:#4a9eff;line-height:1">3</div>
+      <div><div style="font-family:'Bebas Neue';font-size:32px;letter-spacing:2px">MIÉRCOLES</div><div style="font-family:'Space Mono';font-size:10px;letter-spacing:3px;color:var(--text-muted)">RESISTENCIA + BOXEO TÉCNICO</div></div>
+    </div>
+    <div class="session">
+      <div class="session-header"><div class="session-time">1:00 PM</div><div class="session-name">TEMPO RUNS — RESISTENCIA</div><div class="session-dur">70 min</div></div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Calentamiento y movilidad<small>Trabajo de caderas, tobillos, activación de core antes de cargar la sesión</small></span><span class="ex-sets">10 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Tempo Runs 200m<small>Al 75-80% de tu sprint máximo. Recuperación caminando 200m entre cada uno</small></span><span class="ex-sets">10 × 200m</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Carrera continua Zona 2<small>FC 130-145 ppm. Motor aeróbico de base. Aquí construyes al maratonista</small></span><span class="ex-sets">25 min</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Vuelta a la calma + foam roller<small>Cuádriceps, TFL, pantorrillas. Esencial antes de la sesión nocturna</small></span><span class="ex-sets">10 min</span></li>
+      </ul>
+    </div>
+    <div class="session">
+      <div class="session-header"><div class="session-time">6:00 PM</div><div class="session-name">BOXEO TÉCNICO + ACONDICIONAMIENTO</div><div class="session-dur">75 min</div></div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Saltar la cuerda<small>Ritmo doble. Activa sistema nervioso y coordinación. Clásico boxístico obligatorio</small></span><span class="ex-sets">3 × 3 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Shadow boxing con técnica<small>Jab-cross-gancho-uppercut. Footwork lateral. Referencia visual: Lomachenko</small></span><span class="ex-sets">4 × 3 min</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Saco de golpeo — combinaciones<small>1-2, 1-2-3, 1-2-gancho izquierdo. Máxima potencia en cada golpe</small></span><span class="ex-sets">5 × 3 min</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Abdominales de boxeador<small>Crunch con giro + leg raises + mountain climbers. 1 min cada uno sin parar</small></span><span class="ex-sets">3 rondas</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Burpees de velocidad<small>Explosivos. Mide cuántos en 30 seg. Meta Fase 1: 15+ por ronda</small></span><span class="ex-sets">5 × 30s</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 4 -->
+  <div style="margin-bottom:48px">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid #4aff9e">
+      <div style="font-family:'Bebas Neue';font-size:56px;color:#4aff9e;line-height:1">4</div>
+      <div><div style="font-family:'Bebas Neue';font-size:32px;letter-spacing:2px">JUEVES</div><div style="font-family:'Space Mono';font-size:10px;letter-spacing:3px;color:var(--text-muted)">VELOCIDAD LARGA + TREN SUPERIOR PESADO</div></div>
+    </div>
+    <div class="session">
+      <div class="session-header"><div class="session-time">1:00 PM</div><div class="session-name">VELOCIDAD — SERIES LARGAS</div><div class="session-dur">65 min</div></div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Drills de aceleración<small>A-skip, B-skip, scissor kicks, carioca. Base técnica del velocista profesional</small></span><span class="ex-sets">20 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Sprints 100m<small>Esfuerzo 90%. Recuperación completa 5 min. Mide tiempo. No corras al 100% hoy</small></span><span class="ex-sets">6 × 100m</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Depth Jumps (saltos reactivos)<small>Caída de caja + rebote inmediato sin flexión. Tiempo de contacto mínimo</small></span><span class="ex-sets">4 × 5</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Estiramiento específico de velocista<small>Psoas, isquios, flexores de cadera. Zona más lesionable. 15 min invertidos aquí</small></span><span class="ex-sets">15 min</span></li>
+      </ul>
+    </div>
+    <div class="session">
+      <div class="session-header"><div class="session-time">6:00 PM</div><div class="session-name">TREN SUPERIOR — FUERZA + VOLUMEN</div><div class="session-dur">80 min</div></div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Press inclinado con mancuernas<small>Énfasis pecho superior (porción clavicular). Look 3D desde cualquier ángulo</small></span><span class="ex-sets">4 × 10</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Jalón al pecho agarre ancho<small>Codo al bolsillo. Espalda en V. No balancear el torso</small></span><span class="ex-sets">4 × 10</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Arnold Press<small>Rango completo de rotación. Hombros completos — deltoide anterior, medio y posterior</small></span><span class="ex-sets">4 × 10</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Aperturas con mancuernas<small>Control excéntrico 3 seg. No bloquear codos. Pecho completo</small></span><span class="ex-sets">3 × 12</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Superset: Curl bíceps + Tríceps en polea<small>Sin descanso entre ejercicios. Descansa 90s entre supersets</small></span><span class="ex-sets">3 × 12 c/u</span></li>
+        <li><span class="ex-num">06</span><span class="ex-name">Plancha lateral + rotación<small>Oblicuos. La cintura pequeña se construye aquí, no con crunches laterales</small></span><span class="ex-sets">3 × 30s c/u</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 5 -->
+  <div style="margin-bottom:48px">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--red)">
+      <div style="font-family:'Bebas Neue';font-size:56px;color:var(--red);line-height:1">5</div>
+      <div><div style="font-family:'Bebas Neue';font-size:32px;letter-spacing:2px">VIERNES</div><div style="font-family:'Space Mono';font-size:10px;letter-spacing:3px;color:var(--text-muted)">LONG RUN + FÚTBOL EXTREMO IZQUIERDO</div></div>
+    </div>
+    <div class="session">
+      <div class="session-header"><div class="session-time">1:00 PM</div><div class="session-name">RESISTENCIA AERÓBICA — LONG RUN</div><div class="session-dur">60 min</div></div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Carrera larga Zona 2<small>FC 130-145 ppm. Ritmo que permite hablar. Este es el motor del maratonista</small></span><span class="ex-sets">45-50 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Últimos 5 min — kick final<small>Acelerar progresivamente hasta 85%. Entrena el finish. Así se ganan maratones</small></span><span class="ex-sets">5 min</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Vuelta a la calma + estiramiento<small>Gemelos, cuádriceps, IT band. No saltar el estiramiento — sesión de fútbol a las 6pm</small></span><span class="ex-sets">10 min</span></li>
+      </ul>
+    </div>
+    <div class="session">
+      <div class="session-header"><div class="session-time">6:00 PM</div><div class="session-name">TÉCNICA FÚTBOL — EXTREMO IZQUIERDO</div><div class="session-dur">90 min</div></div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Conducción a velocidad con zurda<small>Serpentinas de conos. Velocidad máxima con control. El zurdo que no pierde el balón</small></span><span class="ex-sets">20 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">1v1 simulado con cono-defensor<small>Arranca, finta, remate o centro. Situaciones reales de partido</small></span><span class="ex-sets">20 min</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Sprints con balón en banda izquierda<small>20m de conducción explosiva. Simula el desborde del extremo en contraataque</small></span><span class="ex-sets">10 × 20m</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Remate al arco con zurda<small>Media distancia, ángulo cerrado, voleas. 60 remates. Calidad en cada uno</small></span><span class="ex-sets">60 reps</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Posicionamiento táctico del extremo<small>Línea de banda, cuándo cortar al centro, cuándo centrar. Futbolista inteligente</small></span><span class="ex-sets">15 min</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 6 -->
+  <div style="margin-bottom:48px">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--gold)">
+      <div style="font-family:'Bebas Neue';font-size:56px;color:var(--gold);line-height:1">6</div>
+      <div><div style="font-family:'Bebas Neue';font-size:32px;letter-spacing:2px">SÁBADO</div><div style="font-family:'Space Mono';font-size:10px;letter-spacing:3px;color:var(--text-muted)">DÍA INTEGRADO — AQUÍ TE VEN</div></div>
+    </div>
+    <div class="session">
+      <div class="session-header"><div class="session-time">10:00 AM</div><div class="session-name">VELOCIDAD + FÚTBOL INTEGRADO</div><div class="session-dur">90 min</div></div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Calentamiento completo multiarticular<small>20 min movilidad total + activación neuromuscular. Hoy das todo</small></span><span class="ex-sets">20 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Test de velocidad 100m<small>Máximo esfuerzo. Registra tiempo. Este número define el progreso mensual</small></span><span class="ex-sets">3 intentos</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Sprints con balón banda izquierda<small>30m conducción a velocidad máxima. Simula contraataque real</small></span><span class="ex-sets">8 × 30m</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Partido o sesión libre de fútbol<small>Aplica todo lo entrenado. Si hay más gente, mejor. Este es el escenario real</small></span><span class="ex-sets">45-60 min</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Vuelta a la calma + movilidad de cadera<small>Indispensable. Sesión de tarde con peso viene en 6 horas</small></span><span class="ex-sets">15 min</span></li>
+      </ul>
+    </div>
+    <div class="session">
+      <div class="session-header"><div class="session-time">4:00 PM</div><div class="session-name">BOXEO INTENSO + FUERZA TOTAL</div><div class="session-dur">90 min</div></div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Cuerda de saltar<small>3 rounds de 3 min. Activa el SNC para las combinaciones</small></span><span class="ex-sets">3 × 3 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Sparring técnico o shadow boxing intenso<small>6 rounds. Footwork, combinaciones, defensa. Toda la semana se demuestra aquí</small></span><span class="ex-sets">6 × 3 min</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Saco — rounds de potencia máxima<small>Máxima potencia. 1-2-3-gancho. Registra sensación de pegada vs semana anterior</small></span><span class="ex-sets">4 × 3 min</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Peso muerto convencional<small>El rey de la fuerza total. Toda la cadena posterior. RIR 2. Técnica perfecta</small></span><span class="ex-sets">5 × 3</span></li>
+        <li><span class="ex-num">05</span><span class="ex-name">Dominadas lastradas o al máximo de reps<small>Más de 10 reps: añadir peso. La espalda es el diferenciador visual</small></span><span class="ex-sets">4 × máx</span></li>
+        <li><span class="ex-num">06</span><span class="ex-name">Core finisher: Ab wheel + Plancha<small>Rueda abdominal 3×10 + plancha 3×60s. Cintura atlética, no estética</small></span><span class="ex-sets">3 rondas</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DÍA 7 -->
+  <div style="margin-bottom:48px">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:16px;border-bottom:2px solid var(--gray3)">
+      <div style="font-family:'Bebas Neue';font-size:56px;color:var(--gray3);line-height:1">7</div>
+      <div><div style="font-family:'Bebas Neue';font-size:32px;letter-spacing:2px">DOMINGO</div><div style="font-family:'Space Mono';font-size:10px;letter-spacing:3px;color:var(--text-muted)">RECUPERACIÓN ACTIVA — OBLIGATORIO</div></div>
+    </div>
+    <div class="session">
+      <div class="session-header"><div class="session-time">MAÑANA</div><div class="session-name">RECUPERACIÓN ACTIVA PARTE 1</div><div class="session-dur">45 min</div></div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Caminata tranquila al aire libre<small>FC máx 100 ppm. Activa circulación sin dañar músculo. Luz solar = vitamina D natural</small></span><span class="ex-sets">30-40 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Movilidad de cadera y rodillas<small>Hip circles, knee hugs, pigeon stretch. Las zonas más cargadas de la semana</small></span><span class="ex-sets">10 min</span></li>
+      </ul>
+    </div>
+    <div class="session">
+      <div class="session-header"><div class="session-time">TARDE/NOCHE</div><div class="session-name">RECUPERACIÓN ACTIVA PARTE 2</div><div class="session-dur">30 min</div></div>
+      <ul class="exercise-list">
+        <li><span class="ex-num">01</span><span class="ex-name">Foam roller completo<small>Cuádriceps, TFL, espalda alta, pantorrillas. 60 segundos por zona mínimo</small></span><span class="ex-sets">15 min</span></li>
+        <li><span class="ex-num">02</span><span class="ex-name">Estiramiento estático profundo<small>Isquiotibiales, flexores de cadera, pecho, hombros. Hold 45-60 seg por posición</small></span><span class="ex-sets">10 min</span></li>
+        <li><span class="ex-num">03</span><span class="ex-name">Baño de contraste (opcional pero recomendado)<small>2 min caliente → 30 seg frío, 4 ciclos. Reduce DOMS, acelera recuperación 30-40%</small></span><span class="ex-sets">10 min</span></li>
+        <li><span class="ex-num">04</span><span class="ex-name">Revisión semanal en el cuaderno<small>¿Qué mejoró? ¿Qué falló? ¿Sueño? ¿Nutrición? Planifica la siguiente semana</small></span><span class="ex-sets">15 min</span></li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<!-- FASES -->
+<div id="sec-fases" class="section">
+  <p class="section-subtitle">Periodización anual</p>
+  <h2 class="section-title">36 <span>SEMANAS</span></h2>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-phase">FASE 1 — BASE</div>
+      <div class="tl-weeks">SEMANAS 1–12</div>
+      <div class="tl-desc">Construyes los cimientos. Volumen alto, intensidad moderada. Tu cuerpo aprende a recuperarse de dos sesiones diarias. Prioridad: base aeróbica (Zona 2), técnica de velocidad, patrones de fuerza correctos, adaptación del tejido conectivo. En esta fase muchos atletas se lesionan por apresurarse. Tú no. <strong>Meta: correr 10km bajo 52 min, sprint 100m bajo 12.5 seg, press banca propio peso corporal.</strong></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">FASE 2 — CONSTRUCCIÓN</div>
+      <div class="tl-weeks">SEMANAS 13–24</div>
+      <div class="tl-desc">Aumentas la intensidad. Menos volumen de carrera, más calidad. Sprints más cortos y más rápidos. En gimnasio, cargas mayores con menos reps. Introducción de sesiones de umbral anaeróbico. Tu físico empieza a ser notorio. <strong>Meta: sprint 100m bajo 11.8 seg, sentadilla 1.5x peso corporal, aguantar 10 rounds de boxeo técnico.</strong></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-phase">FASE 3 — PICO</div>
+      <div class="tl-weeks">SEMANAS 25–36</div>
+      <div class="tl-desc">El atleta que entra a cualquier lugar y paraliza. Intensidad máxima, volumen bajo, sesiones de alta calidad. Sprints al 100%, combinaciones de boxeo con potencia real, fútbol a nivel profesional técnico. <strong>Meta: sprint 100m bajo 11.2 seg, aspecto físico óptimo, resistencia de completar 21km sin morir.</strong></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3 style="font-family: 'Bebas Neue'; font-size: 32px; letter-spacing: 1px; margin-bottom: 24px;">PROGRESIÓN DE CARGA <span style="color: var(--red)">SEMANAL</span></h3>
+
+  <div class="card">
+    <div class="card-title">SOBRECARGA PROGRESIVA <span class="tag">PRINCIPIO #1</span></div>
+    <p>Cada semana, alguna variable debe aumentar: <strong>peso, series, repeticiones, velocidad o densidad</strong>. Un atleta que entrena igual semana tras semana no mejora. Regla práctica: cada 2 semanas, aumenta carga en 2.5-5 kg en ejercicios principales, o 0.3-0.5 seg más rápido en sprints.</p>
+  </div>
+
+  <div class="card gold">
+    <div class="card-title">SEMANAS DE DESCARGA <span class="tag gold">CADA 4 SEMANAS</span></div>
+    <p>La semana 4 de cada mes, <strong>reduce volumen al 60%</strong> pero mantén intensidad. Esto activa la supercompensación — después del descargo, el cuerpo vuelve más fuerte. Los atletas amateurs evitan esto. Los élite lo consideran sagrado.</p>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title">PERIODIZACIÓN ONDULANTE <span class="tag blue">METODOLOGÍA</span></div>
+    <p>No todos los días son iguales en intensidad. Lunes y jueves son días <strong>pesados</strong> (alta carga, baja reps). Martes y viernes son días <strong>moderados</strong>. Miércoles es técnico-aeróbico. Esto previene el sobreentrenamiento y maximiza adaptaciones específicas por fibra muscular.</p>
+  </div>
+</div>
+
+<!-- CIENCIA -->
+<div id="sec-ciencia" class="section">
+  <p class="section-subtitle">Fundamentos científicos</p>
+  <h2 class="section-title">BASE <span>CIENTÍFICA</span></h2>
+
+  <div class="principles-grid">
+    <div class="principle">
+      <span class="principle-icon">⚡</span>
+      <h4>FIBRAS TIPO IIX</h4>
+      <p>El sprint de velocidad recluta fibras de contracción rápida Tipo IIX. Los pliométricos (box jumps, depth jumps) entrenan el reflejo miotático y la rigidez del tendón de Aquiles — clave para aceleración en 0-30m. Base: <em>Zanon et al., 2021 — Pliometrics and sprint performance.</em></p>
+    </div>
+    <div class="principle">
+      <span class="principle-icon">🫀</span>
+      <h4>ZONA 2 AERÓBICA</h4>
+      <p>Entrenar a 65-75% FC máx desarrolla la densidad mitocondrial y la oxidación de grasas. Un maratonista élite usa principalmente grasa como combustible. Base: <em>Seiler, 2010 — Polarized training model en atletas de resistencia.</em></p>
+    </div>
+    <div class="principle">
+      <span class="principle-icon">💪</span>
+      <h4>HIPER TROFIA SARCOMÉRICA</h4>
+      <p>5 series × 5 reps con 85%+ 1RM desarrollan tamaño muscular funcional — más denso, más fuerte que el hipertrofia sarcoplásmica del bodybuilder. El atleta híbrido prioriza ambas. Base: <em>Schoenfeld, 2020 — Mechanisms of muscle hypertrophy.</em></p>
+    </div>
+    <div class="principle">
+      <span class="principle-icon">🧠</span>
+      <h4>ACTIVACIÓN SNC</h4>
+      <p>Los sprints y levantamientos pesados entrenan el Sistema Nervioso Central tanto como el músculo. Un SNC eficiente recluta más unidades motoras más rápido. Por eso el descanso entre sprints debe ser completo (3-5 min), no parcial.</p>
+    </div>
+    <div class="principle">
+      <span class="principle-icon">🔄</span>
+      <h4>INTERFERENCIA DE ENTRENAMIENTO</h4>
+      <p>El protocolo de resistencia inhibe parcialmente la síntesis proteica muscular post-fuerza (efecto AMPK). Por eso la sesión aeróbica va a las 1pm y la fuerza a las 6pm — mínimo 4-5 horas de separación. Base: <em>Wilson et al., 2012 — Concurrent training review.</em></p>
+    </div>
+    <div class="principle">
+      <span class="principle-icon">🦵</span>
+      <h4>FUERZA Y VELOCIDAD</h4>
+      <p>La sentadilla pesada (1.5x peso corporal) mejora el sprint 40m hasta un 9% según múltiples meta-análisis. La transferencia es directa: más fuerza propulsora en glúteo = mayor velocidad horizontal. No hay velocistas de élite sin tren inferior fuerte.</p>
+    </div>
+  </div>
+
+  <div class="science-block">
+    <h4>¿POR QUÉ DOS SESIONES AL DÍA?</h4>
+    <p>Los atletas de élite (FIFA, IAAF, boxeadores olímpicos) entrenan típicamente 4-6 horas diarias divididas en sesiones. La razón es bioquímica: el glucógeno muscular se agota en 60-90 min de entrenamiento intenso. Dividir el trabajo en dos ventanas permite reponer sustratos energéticos y aprovechar la ventana anabólica dos veces al día. Además, el Sistema Nervioso Central se recupera mejor de estímulos cortos e intensos que de uno largo y agotador.</p>
+  </div>
+
+  <div class="science-block">
+    <h4>MESOMORFO: TU VENTAJA GENÉTICA</h4>
+    <p>Como mesomorfo, tienes una ratio músculo:grasa naturalmente favorable, alta densidad ósea y respuesta hormonal anabólica superior al promedio. Esto significa que ganas músculo relativamente rápido y respondes bien a variedad de estímulos. Tu desafío no es el anabolismo, es la disciplina sistemática. Con 80kg a 1.78m, tu peso corporal es excelente — el objetivo en Fase 1 es ganar 3-5kg de músculo seco mientras bajas grasa corporal.</p>
+  </div>
+
+  <div class="science-block">
+    <h4>EL FÍSICO ÉLITE: HOMBROS, PECHO, CINTURA</h4>
+    <p>La proporción estética clásica (ratio hombro-cintura de ~1.618, el número áureo) se logra con: hombros: elevaciones laterales pesadas + press sobre la cabeza frecuente. Pecho: press plano + inclinado + aperturas. Cintura: déficit calórico moderado + core funcional antirotacional (no crunches — plancha, pallof press, dead bug). La cintura pequeña no se hace con abdominales, se hace con nutrición y ausencia de ejercicios que engruesan el oblicuo (ej: crunch lateral pesado).</p>
+  </div>
+</div>
+
+<!-- SUPLEMENTOS -->
+<div id="sec-suplementos" class="section">
+  <p class="section-subtitle">Protocolo de suplementación</p>
+  <h2 class="section-title">SUPLE<span>MENTOS</span></h2>
+
+  <div class="highlight-box">
+    <h4>TU STACK ACTUAL ES CASI PERFECTO</h4>
+    <p>Tienes creatina, proteína, magnesio bisglicinato y Centrum Balance. Son exactamente los suplementos que usaría un atleta profesional de bajo presupuesto con máxima evidencia científica. Solo necesitas optimizar el timing (cuándo tomar cada uno) y agregar una cosa.</p>
+  </div>
+
+  <table class="supp-table">
+    <thead>
+      <tr>
+        <th>Suplemento</th>
+        <th>Dosis</th>
+        <th>Timing</th>
+        <th>Función élite</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Creatina monohidrato</td>
+        <td>5g diarios</td>
+        <td><span class="pill post">POST entreno</span></td>
+        <td>Resíntesis de ATP, fuerza en sprints y series pesadas. La más estudiada de la historia. Efecto acumulativo.</td>
+      </tr>
+      <tr>
+        <td>Proteína en polvo</td>
+        <td>30-40g</td>
+        <td><span class="pill post">POST entreno</span></td>
+        <td>Síntesis proteica muscular. Ventana anabólica 0-2h post sesión. Si entrenas dos veces, toma después de la sesión de pesas.</td>
+      </tr>
+      <tr>
+        <td>Magnesio bisglicinato</td>
+        <td>300-400mg</td>
+        <td><span class="pill bed">ANTES DE DORMIR</span></td>
+        <td>Relajación muscular, calidad del sueño, síntesis proteica nocturna. El bisglicinato tiene mejor biodisponibilidad que el óxido.</td>
+      </tr>
+      <tr>
+        <td>Centrum Balance</td>
+        <td>1 tableta</td>
+        <td><span class="pill am">CON DESAYUNO</span></td>
+        <td>Vitamina D3, zinc, hierro — críticos para testosterona, función inmune y producción de glóbulos rojos en atletas de alto volumen.</td>
+      </tr>
+      <tr>
+        <td>⭐ Cafeína (agregar)</td>
+        <td>100-200mg</td>
+        <td><span class="pill pre">PRE SESIÓN PM</span></td>
+        <td>Café negro 30-45 min antes de la sesión de las 6pm. Mejora potencia, resistencia y enfoque. Evidencia nivel A (meta-análisis 2021). No tomar después de las 5pm para no afectar sueño.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <div class="card-title">NOTA SOBRE CAFEÍNA <span class="tag">IMPORTANTE</span></div>
+    <p>Si la sesión de las 6pm es de pesas, toma el café a las 5:15-5:30pm. Si la sesión va hasta las 8pm y hay dificultad para dormir, reduce la dosis a 100mg o elimínala. El sueño vale más que cualquier suplemento.</p>
+  </div>
+
+  <div class="card gold">
+    <div class="card-title">LO QUE NO NECESITAS AHORA <span class="tag gold">AHORRA DINERO</span></div>
+    <p>Pre-workouts llenos de beta-alanina y niacina, BCAAs (la proteína ya los tiene), glutamina (funcional, poco impacto medido), HMB, y cualquier "quemador de grasa" de dudosa evidencia. Tu stack actual tiene mayor retorno de inversión por peso que cualquier fórmula cara.</p>
+  </div>
+</div>
+
+<!-- NUTRICIÓN -->
+<div id="sec-nutricion" class="section">
+  <p class="section-subtitle">Combustible para el monstruo</p>
+  <h2 class="section-title">NUTRI<span>CIÓN</span></h2>
+
+  <div class="card">
+    <div class="card-title">CALORÍAS OBJETIVO <span class="tag">BASE</span></div>
+    <p>Con tu actividad (4-5 horas/día, 6 días/semana), tu TDEE (gasto energético total) es aproximadamente <strong>3,200–3,600 kcal/día</strong>. Para ganar músculo seco manteniendo definición, apunta a <strong>3,400 kcal en días de entrenamiento doble</strong> y <strong>2,800 kcal en domingo</strong>. Ajusta cada 2 semanas según espejo y rendimiento.</p>
+  </div>
+
+  <div class="card gold">
+    <div class="card-title">MACRONUTRIENTES <span class="tag gold">DISTRIBUCIÓN</span></div>
+    <p><strong>Proteína: 2.2g por kg de peso = ~176g/día.</strong> Esto es lo más importante. Distribuye en 4-5 tomas, mínimo 30g por comida para maximizar síntesis. <strong>Carbohidratos: ~450g/día.</strong> Tu combustible principal. Principalmente avena, arroz, tortilla, frijoles, fruta. Pre y post entreno. <strong>Grasas: ~90-100g/día.</strong> Aguacate, huevo, nueces, aceite de oliva. Críticas para testosterona y salud articular.</p>
+  </div>
+
+  <div class="card blue">
+    <div class="card-title">TIMING ESTRATÉGICO <span class="tag blue">PARA DOS SESIONES</span></div>
+    <p><strong>Desayuno (8-9am):</strong> 80-100g carbos + 35g proteína. Huevos, avena, fruta, tortilla. <strong>Almuerzo previo a 1pm (11:30am):</strong> 60-70g carbos + 30g proteína + verduras. <strong>Post-sesión 1pm (2:30pm):</strong> Fruta + shake de proteína con creatina. <strong>Comida pre-sesión 6pm (4:00-4:30pm):</strong> Arroz + proteína magra. <strong>Post-sesión 6pm (8pm):</strong> Proteína alta + vegetales + grasa saludable. <strong>Antes de dormir:</strong> Magnesio + opcional 200ml leche (caseína natural).</p>
+  </div>
+
+  <div class="science-block">
+    <h4>HIDRATACIÓN DE ATLETA PROFESIONAL</h4>
+    <p>Con 4-5 horas de entrenamiento en Chihuahua (clima caluroso), pierdes 1.5-2.5L de sudor por sesión. Meta diaria: <strong>4-5 litros de agua total</strong>. Señal de hidratación correcta: orina amarillo pálido. Añade una pizca de sal a 1-2 vasos de agua post-entrenamiento (sodio = electrolito clave perdido en el sudor). No esperes a tener sed para beber.</p>
+  </div>
+
+  <div class="highlight-box">
+    <h4>ALIMENTOS CLAVE EN CHIHUAHUA (ACCESIBLES)</h4>
+    <p><strong>Proteína animal:</strong> Milanesa de res, pollo, huevo, atún enlatado, queso panela. <strong>Carbos complejos:</strong> Tortilla de maíz, arroz, avena, frijoles, papa. <strong>Grasas buenas:</strong> Aguacate, nuez, mantequilla de cacahuate natural. <strong>Verduras:</strong> Espinaca, nopal, brócoli, zanahoria. Puedes alcanzar tus macros con comida local sin gastar fortunas en productos importados.</p>
+  </div>
+</div>
+
+<!-- REGLAS -->
+<div id="sec-reglas" class="section">
+  <p class="section-subtitle">El código del atleta élite</p>
+  <h2 class="section-title">LAS <span>REGLAS</span></h2>
+
+  <div class="principles-grid">
+    <div class="principle">
+      <span class="principle-icon">😴</span>
+      <h4>EL SUEÑO ES ENTRENAMIENTO</h4>
+      <p>7.5-9 horas es obligatorio. El 80% de la hormona de crecimiento se libera durante sueño profundo. Un atleta que duerme 5 horas pierde el 30% de sus ganancias. Pantalla apagada 60 min antes de dormir. Temperatura fría del cuarto. Magnesio a las 10pm.</p>
+    </div>
+    <div class="principle">
+      <span class="principle-icon">🎯</span>
+      <h4>MIDE TODO</h4>
+      <p>Un cuaderno o app con: tiempo de sprints, pesos levantados, km corridos, calidad del sueño 1-10. Lo que no se mide no mejora. Los mejores atletas del mundo son obsesivos con sus métricas. Una vez por semana, revisa progreso.</p>
+    </div>
+    <div class="principle">
+      <span class="principle-icon">🧊</span>
+      <h4>RECUPERACIÓN ACTIVA</h4>
+      <p>Baño frío o de contraste post-entrenamiento. Foam roller 10 min antes de dormir. Caminata el domingo. Movilidad de cadera diaria (5 min). Sin recuperación activa, el volumen de entrenamiento te destruye en semanas.</p>
+    </div>
+    <div class="principle">
+      <span class="principle-icon">⛔</span>
+      <h4>SEÑALES DE PARAR</h4>
+      <p>FC en reposo +10 lpm sobre tu baseline. Rendimiento cayendo 2 semanas seguidas. Dolor articular (≠ dolor muscular). Insomnio persistente. Humor muy negativo. Estas son señales de sobreentrenamiento. 2-3 días de descanso completo, no "aguantar".</p>
+    </div>
+    <div class="principle">
+      <span class="principle-icon">🔥</span>
+      <h4>LA SESIÓN 1PM ES SAGRADA</h4>
+      <p>La sesión de velocidad/resistencia a la 1pm construye el atleta funcional. No la sacrifiques por la de las 6pm (estética). Si un día debes elegir, elige la 1pm. El físico sigue al rendimiento, no al revés.</p>
+    </div>
+    <div class="principle">
+      <span class="principle-icon">📈</span>
+      <h4>PROGRESIÓN O NADA</h4>
+      <p>Si llevas 3 semanas con los mismos pesos y mismos tiempos: o duermes mal, o comes poco, o el programa necesita ajuste. Nunca es el genética. Los atletas élite están en un plateau menos del 15% del año.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="highlight-box">
+    <h4>🏆 EL MOMENTO QUE DESCRIBES</h4>
+    <p>Entras a un gimnasio de boxeo y todos se quedan viendo. No por el físico solo — sino porque tu forma de moverte, tu tempo, tu coordinación, tu postura atlética le dicen a todos en la sala que ese cuerpo fue construido en una pista, en una cancha y con hierro. Eso es el atleta híbrido. No se compra. Se construye en 300 días de trabajo sistemático, silencioso y disciplinado. Este programa te lleva ahí.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">PRIMERA SEMANA — POR DÓNDE EMPEZAR <span class="tag">ACCIÓN</span></div>
+    <p><strong>Día 1:</strong> Test de base. Sprint 100m (mide tiempo), sentadilla máx en 5 reps, carrera 12 min (mide distancia — test de Cooper). Registra todo. Este es tu punto cero. <strong>Días 2-7:</strong> Sigue el programa al 80% de intensidad. Tu cuerpo necesita adaptarse al volumen. Semana 2: al 90%. Semana 3: al 100%.</p>
+  </div>
+</div>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function toggleDay(day) {
+    const detail = document.getElementById('detail-' + day);
+    const allDetails = document.querySelectorAll('.day-detail');
+    const allCards = document.querySelectorAll('.day-card:not(.rest)');
+
+    // Close all others
+    allDetails.forEach(d => {
+      if (d.id !== 'detail-' + day) {
+        d.classList.remove('open');
+      }
+    });
+    allCards.forEach(c => {
+      c.classList.remove('open');
+    });
+
+    const isOpen = detail.classList.contains('open');
+    if (!isOpen) {
+      detail.classList.add('open');
+      event.currentTarget.classList.add('open');
+      detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+      detail.classList.remove('open');
+      event.currentTarget.classList.remove('open');
+    }
+  }
+</script>
+</body>
+</html>
